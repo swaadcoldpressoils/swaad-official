@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swaad — Cold Pressed Oils | From Farm to Your Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2D5016;--gold:#C9A84C;--ow:#FAF7F0;--beige:#E8D5B0;--br:#7B4F2E;--lg:#4a8022;--txt:#1a1a1a;--mid:#666}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background:var(--ow);color:var(--txt);overflow-x:hidden}
+.farm-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.06}
+.wrap{position:relative;z-index:1}
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(250,247,240,.97);backdrop-filter:blur(12px);border-bottom:2px solid var(--gold);padding:0 4%;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.lm{width:42px;height:42px;background:var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;color:var(--gold);font-size:17px;font-weight:700;flex-shrink:0}
+.lt{font-family:'Playfair Display',serif;color:var(--g);font-size:21px;font-weight:700;line-height:1.1}
+.ls{font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;display:block}
+.nl{display:flex;align-items:center;gap:4px}
+.n{text-decoration:none;color:var(--txt);font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:6px 12px;border-radius:4px;transition:.2s;cursor:pointer;border-bottom:2px solid transparent}
+.n:hover,.n.active{color:var(--g);border-bottom-color:var(--gold)}
+.n.cta{background:var(--g);color:#fff!important;border-radius:25px;padding:8px 18px;border-bottom:none!important}
+.n.cta:hover{background:var(--lg)}
+.sn{display:flex;gap:10px;align-items:center}
+.sn a{color:var(--g);font-size:17px;text-decoration:none;transition:.2s;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:.2s}
+.sn a:hover{background:var(--beige);color:var(--gold)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.hbg span{width:24px;height:2px;background:var(--g);display:block}
+.mm{display:none;position:fixed;top:68px;left:0;width:100%;background:var(--ow);border-bottom:2px solid var(--gold);padding:16px 4%;flex-direction:column;gap:8px;z-index:999}
+.mm.open{display:flex}
+.mm .n{font-size:15px;padding:10px 4px;border-bottom:1px solid var(--beige)!important;border-radius:0;width:100%}
+/* PAGES */
+.page{display:none;padding-top:68px;min-height:100vh}
+.page.active{display:block}
+/* UTILS */
+.container{max-width:1180px;margin:0 auto;padding:0 4%}
+.sec{padding:75px 0}
+.sec-alt{background:var(--beige)}
+.sec-dark{background:var(--g)}
+h1,h2,h3,h4,.serif{font-family:'Playfair Display',serif}
+.st{font-size:clamp(26px,4vw,38px);color:var(--g);margin-bottom:10px;line-height:1.2}
+.st.w{color:#fff}
+.ss{color:var(--mid);font-size:15px;margin-bottom:36px;line-height:1.7;max-width:580px}
+.gl{display:block;width:55px;height:3px;background:var(--gold);margin:10px 0 24px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border-radius:14px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,.06);transition:.3s}
+.card:hover{box-shadow:0 10px 36px rgba(201,168,76,.18);transform:translateY(-4px)}
+.btn{display:inline-block;padding:12px 26px;border-radius:30px;font-weight:700;text-decoration:none;cursor:pointer;border:none;font-size:13px;letter-spacing:.5px;text-transform:uppercase;transition:.3s;font-family:'Lato',sans-serif;line-height:1}
+.bg{background:var(--g);color:#fff}.bg:hover{background:var(--lg)}
+.bgold{background:var(--gold);color:#fff}.bgold:hover{background:#b8922f}
+.bo{background:transparent;color:var(--g);border:2px solid var(--g)}.bo:hover{background:var(--g);color:#fff}
+.bow{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}.bow:hover{background:rgba(255,255,255,.1)}
+.bshop{background:linear-gradient(135deg,#96bf48,#5e8e3e);color:#fff}.bshop:hover{opacity:.9}
+.bdg{display:inline-block;padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.bdg-g{background:var(--g);color:#fff}
+.bdg-gold{background:var(--gold);color:#fff}
+.bdg-r{background:#e74c3c;color:#fff}
+.bdg-gr{background:#ccc;color:#666}
+.tc{text-align:center}
+/* HERO */
+.hero{min-height:calc(100vh - 68px);display:flex;align-items:center;position:relative;background:linear-gradient(135deg,#1a3009 0%,#2D5016 40%,#3d6b1c 70%,#5a8f35 100%)}
+.hero-art{position:absolute;right:0;top:0;bottom:0;width:55%;opacity:.15}
+.hero-c{position:relative;z-index:2;color:#fff;max-width:640px;padding:40px 0}
+.hero-c h1{font-size:clamp(34px,5.5vw,60px);line-height:1.1;margin-bottom:14px}
+.hero-c h1 span{color:var(--gold)}
+.hero-c p{font-size:clamp(15px,1.8vw,19px);opacity:.85;margin-bottom:28px;font-weight:300;line-height:1.7}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+.tr{display:flex;gap:18px;flex-wrap:wrap}
+.ti{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.tic{width:26px;height:26px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+/* USP */
+.usp{background:var(--g);padding:50px 0}
+.usp-item{text-align:center;color:#fff;padding:10px}
+.ui-icon{font-size:38px;margin-bottom:10px}
+.ui-t{font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);margin-bottom:7px}
+.ui-d{font-size:13px;opacity:.75;line-height:1.6}
+/* PRODUCT CARDS */
+.pc{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.07);transition:.35s;border:2px solid transparent;display:flex;flex-direction:column}
+.pc:hover{border-color:var(--gold);box-shadow:0 14px 44px rgba(201,168,76,.22);transform:translateY(-6px)}
+.pi{height:200px;display:flex;align-items:center;justify-content:center;font-size:72px;position:relative}
+.pi-g{background:linear-gradient(135deg,#f5e6c8,#e8d5a0)}
+.pi-s{background:linear-gradient(135deg,#fce4d6,#f5b8a0)}
+.pi-sun{background:linear-gradient(135deg,#fff9c4,#ffe082)}
+.pi-c{background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+.pb{padding:22px;flex:1;display:flex;flex-direction:column}
+.pn{font-family:'Playfair Display',serif;font-size:19px;color:var(--g);margin-bottom:5px}
+.pd{font-size:13px;color:var(--mid);line-height:1.6;margin-bottom:14px;flex:1}
+.ptags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.ptag{background:var(--beige);color:var(--g);padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.psizes p{font-size:11px;color:var(--mid);margin-bottom:7px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.sbns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sbn{padding:5px 12px;border:2px solid var(--g);border-radius:20px;font-size:11px;font-weight:700;color:var(--g);text-decoration:none;transition:.2s;cursor:pointer}
+.sbn:hover{background:var(--g);color:#fff}
+.pcta{display:flex;gap:8px;margin-top:auto}
+.pcta a{flex:1;text-align:center;padding:10px 14px;font-size:12px}
+/* TESTIMONIALS */
+.tcard{padding:28px;border-radius:14px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.stars{color:var(--gold);font-size:16px;margin-bottom:10px}
+.tcard p{font-style:italic;color:var(--mid);line-height:1.7;margin-bottom:14px;font-size:14px}
+.tauth{display:flex;align-items:center;gap:10px}
+.tav{width:38px;height:38px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Playfair Display',serif;flex-shrink:0}
+.tn{font-weight:700;color:var(--g);font-size:13px}
+.tl{font-size:12px;color:var(--mid)}
+/* SOCIAL STRIP */
+.sstrip{background:var(--g);padding:55px 0;text-align:center}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.scard{background:rgba(255,255,255,.08);border-radius:12px;padding:22px;color:#fff;text-decoration:none;transition:.3s;border:1px solid rgba(201,168,76,.25);display:block}
+.scard:hover{background:rgba(201,168,76,.18);border-color:var(--gold);transform:translateY(-4px)}
+.scard-icon{font-size:30px;margin-bottom:8px;display:block}
+.scard-h{font-weight:700;font-size:13px;margin-bottom:3px}
+.scard-l{font-size:11px;opacity:.65}
+/* CTA BANNER */
+.ctab{background:linear-gradient(135deg,#1a3009,var(--g));padding:75px 4%;text-align:center;color:#fff}
+.ctab h2{font-size:clamp(26px,4vw,42px);margin-bottom:10px}
+.ctab p{opacity:.8;margin-bottom:28px;font-size:15px}
+.ctabns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.dlrow{display:flex;gap:24px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.dli{color:rgba(255,255,255,.7);font-size:12px;display:flex;align-items:center;gap:6px}
+/* FILTER */
+.fbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--beige)}
+.fb{padding:7px 18px;border-radius:25px;border:2px solid var(--g);background:transparent;color:var(--g);font-weight:700;font-size:12px;cursor:pointer;transition:.2s;font-family:'Lato',sans-serif}
+.fb.active,.fb:hover{background:var(--g);color:#fff}
+/* TABLE */
+.ctbl{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.ctbl th{background:var(--g);color:#fff;padding:13px 18px;text-align:left;font-size:13px;letter-spacing:.5px}
+.ctbl td{padding:12px 18px;border-bottom:1px solid var(--beige);font-size:13px}
+.ctbl tr:nth-child(even) td{background:rgba(232,213,176,.2)}
+.ck{color:var(--g);font-size:18px}
+.cx{color:#e74c3c;font-size:18px}
+/* FAQ */
+details{border:1px solid var(--beige);border-radius:8px;margin-bottom:10px;overflow:hidden}
+details summary{padding:15px 18px;cursor:pointer;font-weight:700;color:var(--g);list-style:none;display:flex;justify-content:space-between;align-items:center;background:#fff;font-size:14px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:'▼';font-size:11px;transition:.3s;color:var(--gold);flex-shrink:0}
+details[open] summary::after{transform:rotate(180deg)}
+details[open] summary{border-bottom:1px solid var(--beige)}
+details .da{padding:14px 18px;color:var(--mid);line-height:1.7;font-size:13px;background:#fff}
+/* STORY */
+.story-hero{background:linear-gradient(135deg,rgba(45,80,22,.92),rgba(45,80,22,.65)),url();min-height:320px;display:flex;align-items:center;color:#fff;text-align:center;padding:60px 4%}
+.story-img{background:linear-gradient(135deg,var(--beige),var(--gold));border-radius:16px;height:380px;display:flex;align-items:center;justify-content:center;font-size:90px;flex-direction:column;gap:10px}
+.tl-wrap{position:relative;padding:20px 0}
+.tl-wrap::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold),var(--g));transform:translateX(-50%)}
+.tli{display:flex;gap:36px;margin-bottom:45px;align-items:flex-start;position:relative}
+.tli:nth-child(even){flex-direction:row-reverse}
+.tl-yr{width:74px;height:74px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;align-self:center;box-shadow:0 0 0 5px var(--beige);z-index:2}
+.tl-c{flex:1;background:#fff;border-radius:12px;padding:22px;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.tl-c h4{font-family:'Playfair Display',serif;color:var(--g);margin-bottom:7px;font-size:16px}
+.tl-c p{font-size:13px;color:var(--mid);line-height:1.6}
+.pstep{text-align:center;padding:28px 18px;background:#fff;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.ps-num{width:52px;height:52px;background:var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin:0 auto 12px}
+.ps-icon{font-size:44px;margin-bottom:12px}
+.ps-t{font-family:'Playfair Display',serif;color:var(--g);font-size:17px;margin-bottom:8px}
+.ps-d{font-size:13px;color:var(--mid);line-height:1.6}
+.farmer-c{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.farmer-img{height:180px;background:linear-gradient(135deg,var(--beige),#d4a84b);display:flex;align-items:center;justify-content:center;font-size:70px}
+.farmer-b{padding:20px}
+.farmer-n{font-family:'Playfair Display',serif;font-size:17px;color:var(--g);margin-bottom:3px}
+.farmer-d{font-size:12px;color:var(--mid);margin-bottom:10px}
+.farmer-q{font-style:italic;color:var(--txt);font-size:13px;border-left:3px solid var(--gold);padding-left:10px;line-height:1.6}
+blockquote{border-left:4px solid var(--gold);padding-left:18px;font-style:italic;font-family:'Playfair Display',serif;font-size:18px;color:var(--g);margin:18px 0;line-height:1.6}
+/* CONTACT */
+.cform input,.cform select,.cform textarea{width:100%;padding:13px 16px;border:2px solid var(--beige);border-radius:8px;font-family:'Lato',sans-serif;font-size:14px;background:#fff;color:var(--txt);transition:.3s;margin-bottom:14px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--g)}
+.cform textarea{height:120px;resize:vertical}
+.cform label{display:block;font-size:11px;font-weight:700;color:var(--g);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.cdi{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--beige)}
+.cdi:last-child{border-bottom:none}
+.cdi-icon{width:46px;height:46px;background:var(--g);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cdi h4{color:var(--g);font-size:14px;font-weight:700;margin-bottom:3px}
+.cdi p,.cdi a{color:var(--mid);font-size:13px;text-decoration:none;line-height:1.7}
+.cdi a:hover{color:var(--g)}
+.map-ph{background:var(--beige);border-radius:12px;height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--g);border:2px dashed var(--gold)}
+.bulk-box{background:linear-gradient(135deg,var(--gold),#9a7020);border-radius:16px;padding:38px;color:#fff;text-align:center}
+.bulk-box h3{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:10px}
+.bulk-box p{opacity:.9;margin-bottom:22px;font-size:14px;line-height:1.7}
+.smsg{background:#d4edda;border:1px solid #c3e6cb;color:#155724;padding:14px;border-radius:8px;display:none;margin-top:14px;font-size:14px}
+.smsg.show{display:block}
+.soccard{display:flex;align-items:center;gap:16px;background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.06);text-decoration:none;color:var(--txt);transition:.3s;border:2px solid transparent}
+.soccard:hover{border-color:var(--gold);box-shadow:0 8px 30px rgba(201,168,76,.2);transform:translateX(4px)}
+.soc-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.soc-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.soc-fb{background:#1877f2}
+.soc-yt{background:#ff0000}
+.soc-wa{background:#25d366}
+.soc-t{font-weight:700;color:var(--g);font-size:14px}
+.soc-s{font-size:12px;color:var(--mid)}
+/* WhatsApp FAB */
+.wfab{position:fixed;bottom:28px;right:28px;z-index:9999;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.45);animation:pulse 2.5s infinite}
+.wfab:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,.6)}
+@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.45)}50%{box-shadow:0 4px 30px rgba(37,211,102,.75)}}
+/* FOOTER */
+footer{background:#0c1e04;color:#fff;padding:55px 4% 28px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:38px;margin-bottom:38px}
+.fl{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fb-txt{color:rgba(255,255,255,.55);font-size:13px;line-height:1.8;margin-top:8px;max-width:280px}
+.fh{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.flinks{list-style:none}
+.flinks li{margin-bottom:9px}
+.flinks a,.flinks span{color:rgba(255,255,255,.55);text-decoration:none;font-size:13px;transition:.2s;cursor:pointer}
+.flinks a:hover,.flinks span:hover{color:var(--gold)}
+.fsoc{display:flex;gap:10px;margin-top:14px}
+.fsoc a{width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-size:15px;transition:.3s}
+.fsoc a:hover{background:var(--gold)}
+.fci{display:flex;gap:9px;align-items:flex-start;margin-bottom:10px}
+.fci span:first-child{color:var(--gold);font-size:15px;margin-top:1px}
+.fci span:last-child{color:rgba(255,255,255,.55);font-size:12px;line-height:1.6}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fbot p{color:rgba(255,255,255,.35);font-size:12px}
+.fpol a{color:rgba(255,255,255,.35);text-decoration:none;font-size:11px;margin-left:14px;transition:.2s}
+.fpol a:hover{color:var(--gold)}
+.fssai{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:7px;padding:8px 14px;margin-top:14px}
+.fssai span{font-size:11px;color:rgba(255,255,255,.5)}
+/* RESPONSIVE */
+@media(max-width:960px){
+.g4{grid-template-columns:repeat(2,1fr)}
+.sgrid{grid-template-columns:repeat(2,1fr)}
+.fg{grid-template-columns:1fr 1fr}
+.tl-wrap::before{left:28px}
+.tli,.tli:nth-child(even){flex-direction:column;padding-left:65px}
+.tl-yr{position:absolute;left:0;top:0;width:56px;height:56px;font-size:11px}
+}
+@media(max-width:768px){
+.g2,.g3{grid-template-columns:1fr}
+.nl,.sn{display:none}
+.hbg{display:flex}
+.hbtns,.ctabns{flex-direction:column;align-items:flex-start}
+.ctabns{align-items:center}
+.fg{grid-template-columns:1fr}
+.fbot{flex-direction:column;text-align:center}
+.hero-art{display:none}
+}
+@media(max-width:480px){.g4{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr 1fr}}
+/* Page-hero */
+.ph{padding:55px 0 35px;background:linear-gradient(135deg,rgba(45,80,22,.9),rgba(45,80,22,.7)),linear-gradient(135deg,#2d5016,#4a8022)}
+.ph h1{font-size:clamp(26px,4vw,42px);color:#fff;margin-bottom:8px}
+.ph p{color:rgba(255,255,255,.8);font-size:15px}
+.bc{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}
+.bc span{color:var(--gold);cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- FARM SVG BACKGROUND -->
+<svg class="farm-bg" viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2D5016">
+  <!-- Sun -->
+  <circle cx="1200" cy="130" r="55" stroke-width="2.5"/>
+  <line x1="1200" y1="58" x2="1200" y2="42" stroke-width="2"/>
+  <line x1="1200" y1="202" x2="1200" y2="218" stroke-width="2"/>
+  <line x1="1128" y1="130" x2="1112" y2="130" stroke-width="2"/>
+  <line x1="1272" y1="130" x2="1288" y2="130" stroke-width="2"/>
+  <line x1="1149" y1="79" x2="1137" y2="67" stroke-width="2"/>
+  <line x1="1251" y1="181" x2="1263" y2="193" stroke-width="2"/>
+  <line x1="1251" y1="79" x2="1263" y2="67" stroke-width="2"/>
+  <line x1="1149" y1="181" x2="1137" y2="193" stroke-width="2"/>
+  <!-- Hills -->
+  <path d="M0,650 Q150,570 300,620 Q500,540 700,590 Q900,510 1100,570 Q1250,520 1400,550 L1400,900 L0,900 Z" stroke-width="2" fill="#2D5016" opacity="0.3"/>
+  <path d="M0,720 Q200,660 400,700 Q600,640 800,680 Q1000,620 1200,665 Q1320,640 1400,660 L1400,900 L0,900 Z" stroke-width="1.5" fill="#2D5016" opacity="0.2"/>
+  <!-- House -->
+  <rect x="550" y="520" width="130" height="95" stroke-width="2.5"/>
+  <polygon points="538,520 692,520 615,455" stroke-width="2.5"/>
+  <rect x="608" y="580" width="32" height="35" stroke-width="2"/>
+  <rect x="555" y="535" width="28" height="24" stroke-width="2"/>
+  <rect x="650" y="535" width="28" height="24" stroke-width="2"/>
+  <line x1="569" y1="535" x2="569" y2="559" stroke-width="1.5"/>
+  <line x1="555" y1="547" x2="583" y2="547" stroke-width="1.5"/>
+  <!-- Chimney -->
+  <rect x="635" y="435" width="18" height="30" stroke-width="2"/>
+  <!-- Trees -->
+  <line x1="470" y1="580" x2="470" y2="650" stroke-width="3"/>
+  <circle cx="470" cy="545" r="38" stroke-width="2.5"/>
+  <line x1="750" y1="560" x2="750" y2="630" stroke-width="3"/>
+  <circle cx="750" cy="525" r="36" stroke-width="2.5"/>
+  <!-- Small tree -->
+  <line x1="820" y1="590" x2="820" y2="640" stroke-width="2.5"/>
+  <circle cx="820" cy="565" r="28" stroke-width="2"/>
+  <!-- Oil Ghani (traditional press) -->
+  <circle cx="180" cy="500" r="60" stroke-width="2.5"/>
+  <circle cx="180" cy="500" r="30" stroke-width="2"/>
+  <line x1="180" y1="440" x2="180" y2="560" stroke-width="2"/>
+  <line x1="120" y1="500" x2="240" y2="500" stroke-width="2"/>
+  <line x1="130" y1="458" x2="230" y2="542" stroke-width="1.5"/>
+  <line x1="230" y1="458" x2="130" y2="542" stroke-width="1.5"/>
+  <!-- Ghani arm -->
+  <line x1="240" y1="500" x2="320" y2="480" stroke-width="3"/>
+  <!-- Sunflower -->
+  <line x1="350" y1="640" x2="350" y2="500" stroke-width="3"/>
+  <circle cx="350" cy="488" r="22" stroke-width="2"/>
+  <ellipse cx="350" cy="460" rx="8" ry="14" stroke-width="2"/>
+  <ellipse cx="350" cy="516" rx="8" ry="14" stroke-width="2"/>
+  <ellipse cx="322" cy="488" rx="14" ry="8" stroke-width="2"/>
+  <ellipse cx="378" cy="488" rx="14" ry="8" stroke-width="2"/>
+  <ellipse cx="331" cy="467" rx="8" ry="14" stroke-width="2" transform="rotate(-45 331 467)"/>
+  <ellipse cx="369" cy="467" rx="8" ry="14" stroke-width="2" transform="rotate(45 369 467)"/>
+  <ellipse cx="331" cy="509" rx="8" ry="14" stroke-width="2" transform="rotate(45 331 509)"/>
+  <ellipse cx="369" cy="509" rx="8" ry="14" stroke-width="2" transform="rotate(-45 369 509)"/>
+  <!-- Oil drop -->
+  <path d="M1050,200 Q1065,170 1080,200 Q1080,225 1065,230 Q1050,225 1050,200 Z" stroke-width="2.5"/>
+  <!-- Seeds scattered -->
+  <ellipse cx="900" cy="420" rx="8" ry="12" stroke-width="1.5" transform="rotate(-20 900 420)"/>
+  <ellipse cx="920" cy="400" rx="7" ry="11" stroke-width="1.5" transform="rotate(15 920 400)"/>
+  <ellipse cx="940" cy="430" rx="8" ry="12" stroke-width="1.5" transform="rotate(-30 940 430)"/>
+  <ellipse cx="870" cy="440" rx="7" ry="11" stroke-width="1.5" transform="rotate(25 870 440)"/>
+  <!-- Birds -->
+  <path d="M400,180 Q410,170 420,180" stroke-width="2"/>
+  <path d="M425,175 Q435,165 445,175" stroke-width="2"/>
+  <path d="M700,140 Q710,130 720,140" stroke-width="2"/>
+  <path d="M728,136 Q738,126 748,136" stroke-width="2"/>
+  <!-- Fence -->
+  <line x1="700" y1="640" x2="900" y2="640" stroke-width="2"/>
+  <line x1="715" y1="620" x2="715" y2="650" stroke-width="2"/>
+  <line x1="740" y1="620" x2="740" y2="650" stroke-width="2"/>
+  <line x1="765" y1="620" x2="765" y2="650" stroke-width="2"/>
+  <line x1="790" y1="620" x2="790" y2="650" stroke-width="2"/>
+  <line x1="815" y1="620" x2="815" y2="650" stroke-width="2"/>
+  <line x1="840" y1="620" x2="840" y2="650" stroke-width="2"/>
+  <line x1="865" y1="620" x2="865" y2="650" stroke-width="2"/>
+  <line x1="890" y1="620" x2="890" y2="650" stroke-width="2"/>
+  <!-- Path -->
+  <path d="M580,900 Q600,750 620,650" stroke-width="3" stroke-dasharray="8,5"/>
+</svg>
+
+<div class="wrap">
+<!-- NAVIGATION -->
+<nav id="nav">
+  <div class="logo" onclick="nav('home')">
+    <div class="lm">S</div>
+    <div class="lt">Swaad<span class="ls">Cold Pressed Oils</span></div>
+  </div>
+  <div class="nl">
+    <span class="n active" data-p="home" onclick="nav('home')">Home</span>
+    <span class="n" data-p="products" onclick="nav('products')">Products</span>
+    <span class="n" data-p="story" onclick="nav('story')">Our Story</span>
+    <span class="n" data-p="contact" onclick="nav('contact')">Contact</span>
+    <a href="https://shopify.com" target="_blank" class="n cta btn">🛒 Shop Now</a>
+  </div>
+  <div class="sn">
+    <a href="https://instagram.com" target="_blank" title="Instagram">📸</a>
+    <a href="https://facebook.com" target="_blank" title="Facebook">👍</a>
+    <a href="https://youtube.com" target="_blank" title="YouTube">▶️</a>
+    <a href="https://wa.me/91XXXXXXXXXX" target="_blank" title="WhatsApp">💬</a>
+  </div>
+  <div class="hbg" onclick="toggleMenu()" id="hbg">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mm" id="mm">
+  <span class="n active" data-p="home" onclick="nav('home');toggleMenu()">🏠 Home</span>
+  <span class="n" data-p="products" onclick="nav('products');toggleMenu()">🛒 Products</span>
+  <span class="n" data-p="story" onclick="nav('story');toggleMenu()">📖 Our Story</span>
+  <span class="n" data-p="contact" onclick="nav('contact');toggleMenu()">📞 Contact</span>
+  <div style="display:flex;gap:16px;padding:10px 0">
+    <a href="https://instagram.com" target="_blank" style="font-size:22px;text-decoration:none">📸</a>
+    <a href="https://facebook.com" target="_blank" style="font-size:22px;text-decoration:none">👍</a>
+    <a href="https://youtube.com" target="_blank" style="font-size:22px;text-decoration:none">▶️</a>
+    <a href="https://wa.me/91XXXXXXXXXX" target="_blank" style="font-size:22px;text-decoration:none">💬</a>
+  </div>
+  <a href="https://shopify.com" target="_blank" class="btn bg" style="text-align:center">🛒 Shop on Shopify</a>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-c">
+        <div class="bdg bdg-gold" style="margin-bottom:16px;letter-spacing:2px">🌾 From Farm to Your Home</div>
+        <h1>Pure. Cold&nbsp;Pressed.<br><span>Straight from<br>the Farm.</span></h1>
+        <p>Experience the richness of traditional cold-pressed oils — unrefined, unfiltered, and brimming with nature's goodness. Taste the difference that purity makes.</p>
+        <div class="hbtns">
+          <span class="btn bgold" onclick="nav('products')">Explore Our Oils</span>
+          <a href="https://shopify.com" target="_blank" class="btn bshop">🛍️ Order on Shopify</a>
+          <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn bow">💬 WhatsApp Order</a>
+        </div>
+        <div class="tr">
+          <div class="ti"><div class="tic">✅</div> 100% Cold Pressed</div>
+          <div class="ti"><div class="tic">🌿</div> No Additives</div>
+          <div class="ti"><div class="tic">🏡</div> Farm Sourced</div>
+          <div class="ti"><div class="tic">🏅</div> FSSAI Certified</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USP Strip -->
+  <div class="usp">
+    <div class="container">
+      <div class="g3">
+        <div class="usp-item">
+          <div class="ui-icon">🫙</div>
+          <div class="ui-t">Traditional Ghani Process</div>
+          <div class="ui-d">Slow-pressed at below 40°C to lock in every drop of nutrients, flavour, and aroma.</div>
+        </div>
+        <div class="usp-item">
+          <div class="ui-icon">🌾</div>
+          <div class="ui-t">100% Natural Seeds</div>
+          <div class="ui-d">Sourced directly from partner farms across Karnataka — no intermediaries, no compromises.</div>
+        </div>
+        <div class="usp-item">
+          <div class="ui-icon">🚫</div>
+          <div class="ui-t">Zero Chemicals</div>
+          <div class="ui-d">No refining, no bleaching, no hexane. Just pure oil as nature intended it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <section class="sec">
+    <div class="container">
+      <div class="tc">
+        <h2 class="st">Our Finest Cold-Pressed Oils</h2>
+        <span class="gl" style="margin:10px auto 20px"></span>
+        <p class="ss" style="margin:0 auto 40px">Each bottle is a labour of love — pressed fresh, bottled pure, delivered to your doorstep.</p>
+      </div>
+      <div class="g4">
+        <div class="pc">
+          <div class="pi pi-g">🫙<div style="position:absolute;top:12px;left:12px"><span class="bdg bdg-gold">🏆 Best Seller</span></div></div>
+          <div class="pb">
+            <div class="pn">Groundnut Seed Oil</div>
+            <div class="pd">Rich, nutty flavour perfect for Indian cooking. Pressed from premium Karnataka groundnuts.</div>
+            <div class="ptags"><span class="ptag">Heart-Healthy</span><span class="ptag">Vitamin E</span><span class="ptag">High Smoke Point</span></div>
+            <div class="psizes"><p>Choose Size</p>
+              <div class="sbns">
+                <a href="https://shopify.com" target="_blank" class="sbn">1L</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">2L</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">5L</a>
+              </div>
+            </div>
+            <div class="pcta">
+              <a href="https://shopify.com" target="_blank" class="btn bg">Buy Now</a>
+              <span class="btn bo" onclick="nav('products')">Details</span>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="pi pi-s">🌸<div style="position:absolute;top:12px;left:12px"><span class="bdg bdg-g">Light & Healthy</span></div></div>
+          <div class="pb">
+            <div class="pn">Safflower Seed Oil</div>
+            <div class="pd">Light texture, mild flavour — ideal for salads, stir-fries & everyday cooking.</div>
+            <div class="ptags"><span class="ptag">Low Cholesterol</span><span class="ptag">Linoleic Acid</span><span class="ptag">Light</span></div>
+            <div class="psizes"><p>Choose Size</p>
+              <div class="sbns">
+                <a href="https://shopify.com" target="_blank" class="sbn">1L</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">2L</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">5L</a>
+              </div>
+            </div>
+            <div class="pcta">
+              <a href="https://shopify.com" target="_blank" class="btn bg">Buy Now</a>
+              <span class="btn bo" onclick="nav('products')">Details</span>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="pi pi-sun">🌻<div style="position:absolute;top:12px;left:12px"><span class="bdg bdg-g">Everyday Essential</span></div></div>
+          <div class="pb">
+            <div class="pn">Sunflower Seed Oil</div>
+            <div class="pd">Clean, golden oil with a neutral taste. Versatile for all cooking styles and recipes.</div>
+            <div class="ptags"><span class="ptag">Vitamin E</span><span class="ptag">Neutral Taste</span><span class="ptag">Versatile</span></div>
+            <div class="psizes"><p>Choose Size</p>
+              <div class="sbns">
+                <a href="https://shopify.com" target="_blank" class="sbn">1L</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">2L</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">5L</a>
+              </div>
+            </div>
+            <div class="pcta">
+              <a href="https://shopify.com" target="_blank" class="btn bg">Buy Now</a>
+              <span class="btn bo" onclick="nav('products')">Details</span>
+            </div>
+          </div>
+        </div>
+        <div class="pc" style="opacity:.75">
+          <div class="pi pi-c">🥥<div style="position:absolute;top:12px;left:12px"><span class="bdg bdg-gr">Coming Soon</span></div></div>
+          <div class="pb">
+            <div class="pn">Virgin Coconut Oil</div>
+            <div class="pd">Pure, unrefined virgin coconut oil for cooking, skin care & hair care. Notify me when available.</div>
+            <div class="ptags"><span class="ptag">Multi-use</span><span class="ptag">Unrefined</span></div>
+            <div class="psizes"><p>Notify Me</p>
+              <input placeholder="your@email.com" style="padding:7px 12px;border:2px solid var(--beige);border-radius:8px;font-size:13px;width:100%;font-family:'Lato',sans-serif" onclick="event.stopPropagation()">
+            </div>
+            <div class="pcta"><span class="btn bo" style="width:100%;text-align:center;cursor:not-allowed;opacity:.6">Notify Me</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Teaser -->
+  <section class="sec sec-alt">
+    <div class="container">
+      <div class="g2">
+        <div class="story-img">
+          <span style="font-size:80px">🏡</span>
+          <span style="font-family:'Playfair Display',serif;color:var(--g);font-size:20px;font-weight:600;text-align:center;padding:0 20px">Rooted in Tradition,<br>Crafted with Love</span>
+        </div>
+        <div style="padding:20px 0">
+          <div class="bdg bdg-g" style="margin-bottom:14px">Our Story</div>
+          <h2 class="st">From the Farms of Gokak to Your Kitchen</h2>
+          <span class="gl"></span>
+          <blockquote>"Swaad was born from a simple belief — food cooked in pure, cold-pressed oil tastes better and nourishes deeper."</blockquote>
+          <p style="color:var(--mid);line-height:1.8;margin-bottom:10px;font-size:15px">We work directly with farmers across Karnataka to bring you oils pressed the traditional way — using wooden ghani presses, just as our grandmothers did.</p>
+          <p style="color:var(--mid);line-height:1.8;margin-bottom:24px;font-size:15px">No chemicals. No refining. No shortcuts. Just honest, pure oil from farm to your home.</p>
+          <span class="btn bg" onclick="nav('story')">Read Our Full Story →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="sec">
+    <div class="container">
+      <div class="tc">
+        <h2 class="st">What Our Customers Say</h2>
+        <span class="gl" style="margin:10px auto 36px"></span>
+      </div>
+      <div class="g3">
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <p>"The groundnut oil has completely changed how my food tastes. The aroma is incredible — just like my grandmother's kitchen. Will never go back to refined oil!"</p>
+          <div class="tauth"><div class="tav">A</div><div><div class="tn">Anjali Reddy</div><div class="tl">📍 Bengaluru, Karnataka</div></div></div>
+        </div>
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <p>"Finally found a brand that delivers what they promise — truly cold-pressed, unrefined oil. The safflower oil is perfect for our daily cooking. Love the packaging too!"</p>
+          <div class="tauth"><div class="tav">R</div><div><div class="tn">Ravi Kumar</div><div class="tl">📍 Hubli, Karnataka</div></div></div>
+        </div>
+        <div class="tcard">
+          <div class="stars">★★★★★</div>
+          <p>"Ordered the 5L groundnut oil — fantastic value. The difference in quality is night and day. My family has switched completely to Swaad oils!"</p>
+          <div class="tauth"><div class="tav">P</div><div><div class="tn">Priya Sharma</div><div class="tl">📍 Pune, Maharashtra</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Strip -->
+  <div class="sstrip">
+    <div class="container">
+      <h2 class="st w tc">Follow Our Farm-to-Home Journey</h2>
+      <p style="color:rgba(255,255,255,.7);margin-top:8px;font-size:14px">See behind-the-scenes of our pressing process, farm visits & more</p>
+      <div class="sgrid">
+        <a href="https://instagram.com" target="_blank" class="scard">
+          <span class="scard-icon">📸</span>
+          <div class="scard-h">@swaad_oils</div>
+          <div class="scard-l">Follow on Instagram</div>
+        </a>
+        <a href="https://facebook.com" target="_blank" class="scard">
+          <span class="scard-icon">👍</span>
+          <div class="scard-h">Swaad Cold Pressed Oils</div>
+          <div class="scard-l">Like on Facebook</div>
+        </a>
+        <a href="https://youtube.com" target="_blank" class="scard">
+          <span class="scard-icon">▶️</span>
+          <div class="scard-h">Swaad Oils</div>
+          <div class="scard-l">Subscribe on YouTube</div>
+        </a>
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="scard">
+          <span class="scard-icon">💬</span>
+          <div class="scard-h">+91 XXXXX XXXXX</div>
+          <div class="scard-l">Order via WhatsApp</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopify CTA -->
+  <div class="ctab">
+    <div class="container">
+      <h2>Ready to Taste the Difference?</h2>
+      <p>Order directly through our Shopify store for fast, secure delivery across India.</p>
+      <div class="ctabns">
+        <a href="https://shopify.com" target="_blank" class="btn bshop" style="font-size:15px;padding:14px 32px">🛍️ Shop on Shopify</a>
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn bgold" style="font-size:15px;padding:14px 32px">💬 WhatsApp Order</a>
+      </div>
+      <div class="dlrow">
+        <div class="dli">🚚 Free shipping above ₹999</div>
+        <div class="dli">🔒 Secure payments</div>
+        <div class="dli">↩️ 7-day easy returns</div>
+        <div class="dli">📦 Tamper-proof packaging</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRODUCTS PAGE ===== -->
+<div id="page-products" class="page">
+  <div class="ph container" style="max-width:100%;padding:55px 4% 35px">
+    <div class="bc"><span onclick="nav('home')">Home</span> › Products</div>
+    <h1>Pure Oils, Honestly Made.</h1>
+    <p>Every bottle cold-pressed from 100% natural seeds — full nutrients, full flavour.</p>
+  </div>
+
+  <section class="sec">
+    <div class="container">
+      <!-- Filter -->
+      <div class="fbar">
+        <button class="fb active" onclick="filterProd(this,'all')">All Oils</button>
+        <button class="fb" onclick="filterProd(this,'groundnut')">🫙 Groundnut Oil</button>
+        <button class="fb" onclick="filterProd(this,'safflower')">🌸 Safflower Oil</button>
+        <button class="fb" onclick="filterProd(this,'sunflower')">🌻 Sunflower Oil</button>
+        <button class="fb" onclick="filterProd(this,'coconut')">🥥 Coconut Oil</button>
+      </div>
+
+      <div class="g4" id="prod-grid">
+        <!-- Groundnut -->
+        <div class="pc" data-cat="groundnut">
+          <div class="pi pi-g">🫙
+            <div style="position:absolute;top:12px;left:12px"><span class="bdg bdg-gold">🏆 Best Seller</span></div>
+            <div style="position:absolute;bottom:12px;right:12px;font-size:11px;font-weight:700;color:var(--g)">⚠️ Only 8 left!</div>
+          </div>
+          <div class="pb">
+            <div class="pn">Groundnut Seed Oil</div>
+            <div class="pd">Rich, nutty flavour. Perfect for all Indian cooking — deep frying, tempering, everyday meals. Naturally high smoke point.</div>
+            <div class="ptags"><span class="ptag">Heart-Healthy</span><span class="ptag">Vitamin E</span><span class="ptag">Antioxidants</span></div>
+            <div style="font-size:12px;color:var(--mid);margin-bottom:10px;padding:8px;background:var(--beige);border-radius:6px;line-height:1.6">
+              <strong style="color:var(--g)">Ingredients:</strong> 100% Groundnut Seeds | Cold Pressed | No Additives
+            </div>
+            <div class="psizes"><p>Select & Order on Shopify</p>
+              <div class="sbns">
+                <a href="https://shopify.com" target="_blank" class="sbn">1L — ₹XXX</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">2L — ₹XXX</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">5L — ₹XXX</a>
+              </div>
+            </div>
+            <div class="pcta">
+              <a href="https://shopify.com" target="_blank" class="btn bshop">🛍️ Buy on Shopify</a>
+              <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn bgold">💬</a>
+            </div>
+          </div>
+        </div>
+        <!-- Safflower -->
+        <div class="pc" data-cat="safflower">
+          <div class="pi pi-s">🌸<div style="position:absolute;top:12px;left:12px"><span class="bdg bdg-g">Light & Healthy</span></div></div>
+          <div class="pb">
+            <div class="pn">Safflower Seed Oil</div>
+            <div class="pd">Light texture, mild flavour. Ideal for salads, stir-fries, and low-fat cooking. Rich in unsaturated fats.</div>
+            <div class="ptags"><span class="ptag">Low Cholesterol</span><span class="ptag">Linoleic Acid</span><span class="ptag">Light</span></div>
+            <div style="font-size:12px;color:var(--mid);margin-bottom:10px;padding:8px;background:var(--beige);border-radius:6px;line-height:1.6">
+              <strong style="color:var(--g)">Ingredients:</strong> 100% Safflower Seeds | Cold Pressed | No Additives
+            </div>
+            <div class="psizes"><p>Select & Order on Shopify</p>
+              <div class="sbns">
+                <a href="https://shopify.com" target="_blank" class="sbn">1L — ₹XXX</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">2L — ₹XXX</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">5L — ₹XXX</a>
+              </div>
+            </div>
+            <div class="pcta">
+              <a href="https://shopify.com" target="_blank" class="btn bshop">🛍️ Buy on Shopify</a>
+              <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn bgold">💬</a>
+            </div>
+          </div>
+        </div>
+        <!-- Sunflower -->
+        <div class="pc" data-cat="sunflower">
+          <div class="pi pi-sun">🌻<div style="position:absolute;top:12px;left:12px"><span class="bdg bdg-g">Everyday Essential</span></div></div>
+          <div class="pb">
+            <div class="pn">Sunflower Seed Oil</div>
+            <div class="pd">Clean, golden oil with neutral taste. Versatile for all cooking — frying, baking, sautéing, dressings.</div>
+            <div class="ptags"><span class="ptag">Vitamin E</span><span class="ptag">Neutral Taste</span><span class="ptag">Versatile</span></div>
+            <div style="font-size:12px;color:var(--mid);margin-bottom:10px;padding:8px;background:var(--beige);border-radius:6px;line-height:1.6">
+              <strong style="color:var(--g)">Ingredients:</strong> 100% Sunflower Seeds | Cold Pressed | No Additives
+            </div>
+            <div class="psizes"><p>Select & Order on Shopify</p>
+              <div class="sbns">
+                <a href="https://shopify.com" target="_blank" class="sbn">1L — ₹XXX</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">2L — ₹XXX</a>
+                <a href="https://shopify.com" target="_blank" class="sbn">5L — ₹XXX</a>
+              </div>
+            </div>
+            <div class="pcta">
+              <a href="https://shopify.com" target="_blank" class="btn bshop">🛍️ Buy on Shopify</a>
+              <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn bgold">💬</a>
+            </div>
+          </div>
+        </div>
+        <!-- Coconut -->
+        <div class="pc" data-cat="coconut" style="opacity:.8">
+          <div class="pi pi-c">🥥<div style="position:absolute;top:12px;left:12px"><span class="bdg bdg-gr">Coming Soon</span></div></div>
+          <div class="pb">
+            <div class="pn">Virgin Coconut Oil</div>
+            <div class="pd">Pure, unrefined virgin coconut oil for cooking, skin and hair care. Multi-use natural goodness.</div>
+            <div class="ptags"><span class="ptag">Multi-use</span><span class="ptag">Unrefined</span><span class="ptag">Virgin</span></div>
+            <div class="psizes"><p>Notify Me When Available</p>
+              <input placeholder="your@email.com" style="padding:8px 12px;border:2px solid var(--beige);border-radius:8px;font-size:13px;width:100%;font-family:'Lato',sans-serif;margin-bottom:10px">
+            </div>
+            <div class="pcta"><span class="btn bo" style="width:100%;text-align:center;cursor:not-allowed;opacity:.5">Notify Me</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Volume Discount Banner -->
+      <div style="background:linear-gradient(135deg,var(--g),var(--lg));border-radius:14px;padding:30px;color:#fff;text-align:center;margin:50px 0">
+        <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px">💰 Volume Savings</h3>
+        <p style="opacity:.85;margin-bottom:16px">Buy more, save more on every order</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:14px 22px">
+            <div style="font-size:22px;font-weight:700;color:var(--gold)">Save ₹50</div>
+            <div style="font-size:13px;opacity:.8">on 2L orders</div>
+          </div>
+          <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:14px 22px">
+            <div style="font-size:22px;font-weight:700;color:var(--gold)">Save ₹150</div>
+            <div style="font-size:13px;opacity:.8">on 5L orders</div>
+          </div>
+          <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:14px 22px">
+            <div style="font-size:22px;font-weight:700;color:var(--gold)">Free Shipping</div>
+            <div style="font-size:13px;opacity:.8">above ₹999</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="sec sec-alt">
+    <div class="container">
+      <h2 class="st">Why Cold Pressed? Know the Difference.</h2>
+      <span class="gl"></span>
+      <p class="ss">Understanding what sets truly cold-pressed oil apart from refined alternatives.</p>
+      <div style="overflow-x:auto">
+        <table class="ctbl">
+          <tr><th>Feature</th><th>✅ Swaad Cold Pressed</th><th>❌ Refined Oil</th></tr>
+          <tr><td><strong>Nutrient Retention</strong></td><td><span class="ck">✓</span> 100% preserved</td><td><span class="cx">✗</span> Mostly destroyed</td></tr>
+          <tr><td><strong>Chemical Process</strong></td><td><span class="ck">✓</span> Zero chemicals</td><td><span class="cx">✗</span> Hexane solvent used</td></tr>
+          <tr><td><strong>Natural Taste & Aroma</strong></td><td><span class="ck">✓</span> Rich & full</td><td><span class="cx">✗</span> Bland, odourless</td></tr>
+          <tr><td><strong>Colour</strong></td><td><span class="ck">✓</span> Natural golden hue</td><td><span class="cx">✗</span> Artificially bleached</td></tr>
+          <tr><td><strong>Antioxidants</strong></td><td><span class="ck">✓</span> Naturally present</td><td><span class="cx">✗</span> Stripped away</td></tr>
+          <tr><td><strong>Health Impact</strong></td><td><span class="ck">✓</span> Heart-friendly</td><td><span class="cx">✗</span> Trans fats possible</td></tr>
+          <tr><td><strong>Pressing Temp</strong></td><td><span class="ck">✓</span> Below 40°C</td><td><span class="cx">✗</span> 200°C+ heat used</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="sec">
+    <div class="container">
+      <div class="g2" style="align-items:start">
+        <div>
+          <h2 class="st">Frequently Asked Questions</h2>
+          <span class="gl"></span>
+          <p class="ss">Got questions? We've got honest answers.</p>
+        </div>
+        <div>
+          <details><summary>What is cold-pressed oil?</summary><div class="da">Cold-pressed oil is extracted by mechanically pressing seeds at temperatures below 40°C, preserving all natural nutrients, vitamins, antioxidants, and flavour — unlike refined oil which uses heat and chemicals.</div></details>
+          <details><summary>How is Swaad different from other oils?</summary><div class="da">Swaad uses the traditional wooden ghani (oil press) method. Zero chemicals, zero refining. We source seeds directly from Karnataka farmers and bottle fresh for every order.</div></details>
+          <details><summary>What is the shelf life of Swaad oils?</summary><div class="da">Unopened bottles last 12–18 months from pressing date. Once opened, use within 3–4 months and store in a cool, dark place. Avoid direct sunlight.</div></details>
+          <details><summary>Can I use Swaad oil for deep frying?</summary><div class="da">Yes! Groundnut oil has a high smoke point (~230°C) making it ideal for deep frying. Safflower and sunflower oils are better suited for medium-heat cooking, stir-frying, and raw use.</div></details>
+          <details><summary>How do I order from Swaad?</summary><div class="da">You can order directly from our Shopify store for secure online payment and fast pan-India delivery, or WhatsApp us at +91 XXXXX XXXXX for direct orders and bulk enquiries.</div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ctab">
+    <div class="container">
+      <h2>Still Deciding? Let Us Help.</h2>
+      <p>WhatsApp us with your cooking needs and we'll recommend the perfect oil for you.</p>
+      <div class="ctabns">
+        <a href="https://shopify.com" target="_blank" class="btn bshop" style="font-size:15px;padding:14px 32px">🛍️ Shop on Shopify</a>
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn bgold" style="font-size:15px;padding:14px 32px">💬 Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== OUR STORY PAGE ===== -->
+<div id="page-story" class="page">
+  <div class="ph container" style="max-width:100%;padding:55px 4% 35px">
+    <div class="bc"><span onclick="nav('home')">Home</span> › Our Story</div>
+    <h1>A Story Rooted in Purity.</h1>
+    <p>From the farms of Gokak to kitchens across India — Swaad is a promise.</p>
+  </div>
+
+  <!-- Origin -->
+  <section class="sec">
+    <div class="container">
+      <div class="g2">
+        <div class="story-img">
+          <span style="font-size:90px">🏡</span>
+          <span style="font-family:'Playfair Display',serif;color:var(--g);font-size:18px;font-weight:600;padding:0 20px;text-align:center">Gokak, Karnataka<br><span style="font-size:14px;font-weight:400;color:var(--br)">The birthplace of Swaad</span></span>
+        </div>
+        <div>
+          <div class="bdg bdg-g" style="margin-bottom:14px">Where It All Began</div>
+          <h2 class="st">Born in the Fields of Gokak</h2>
+          <span class="gl"></span>
+          <p style="color:var(--mid);line-height:1.8;margin-bottom:14px;font-size:15px">Swaad was born in Gokak, Karnataka — a town known for its fertile fields and age-old traditions. Our founders grew up watching grandmothers cook with oils pressed the slow, traditional way using a wooden ghani.</p>
+          <p style="color:var(--mid);line-height:1.8;margin-bottom:14px;font-size:15px">When refined oils took over the market, something precious was lost — not just nutrition, but taste, culture, and connection to the earth.</p>
+          <blockquote>"Swaad is our answer to that loss. Pure oil, pressed honestly, as it was always meant to be."</blockquote>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:24px">
+            <div style="text-align:center;background:var(--beige);border-radius:10px;padding:16px 22px">
+              <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--g);font-weight:700">5000+</div>
+              <div style="font-size:12px;color:var(--mid);font-weight:700;text-transform:uppercase;letter-spacing:1px">Happy Families</div>
+            </div>
+            <div style="text-align:center;background:var(--beige);border-radius:10px;padding:16px 22px">
+              <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--g);font-weight:700">4</div>
+              <div style="font-size:12px;color:var(--mid);font-weight:700;text-transform:uppercase;letter-spacing:1px">Oil Variants</div>
+            </div>
+            <div style="text-align:center;background:var(--beige);border-radius:10px;padding:16px 22px">
+              <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--g);font-weight:700">100%</div>
+              <div style="font-size:12px;color:var(--mid);font-weight:700;text-transform:uppercase;letter-spacing:1px">Natural & Pure</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="sec sec-alt">
+    <div class="container">
+      <div class="tc">
+        <h2 class="st">Our Journey So Far</h2>
+        <span class="gl" style="margin:10px auto 40px"></span>
+      </div>
+      <div class="tl-wrap">
+        <div class="tli">
+          <div class="tl-yr">2020</div>
+          <div class="tl-c"><h4>The Idea Takes Root</h4><p>Founders begin researching traditional cold-press methods across Karnataka and Gokak villages. Conversations with local farmers spark the concept of Swaad.</p></div>
+        </div>
+        <div class="tli">
+          <div class="tl-yr">2021</div>
+          <div class="tl-c"><h4>First Batch Pressed</h4><p>The first batch of cold-pressed groundnut oil is produced in partnership with Gokak farmers. Friends and family give it a resounding thumbs up.</p></div>
+        </div>
+        <div class="tli">
+          <div class="tl-yr">2022</div>
+          <div class="tl-c"><h4>Swaad is Born</h4><p>Brand officially launched with Groundnut and Safflower variants. Local market response is overwhelming — 500+ families in the first season.</p></div>
+        </div>
+        <div class="tli">
+          <div class="tl-yr">2023</div>
+          <div class="tl-c"><h4>Growing the Range</h4><p>Sunflower Seed Oil added to the range. FSSAI certification obtained. Packaging upgraded to premium food-grade bottles.</p></div>
+        </div>
+        <div class="tli">
+          <div class="tl-yr">2024</div>
+          <div class="tl-c"><h4>Pan-India Delivery</h4><p>Shopify store launched enabling online orders and pan-India delivery. Reached 2,500+ families across 15+ states.</p></div>
+        </div>
+        <div class="tli">
+          <div class="tl-yr">2025</div>
+          <div class="tl-c"><h4>5,000+ Families Strong 🎉</h4><p>Trusted by over 5,000 families across India. Virgin Coconut Oil in development. Swaad continues to grow — one honest bottle at a time.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="sec">
+    <div class="container">
+      <div class="tc">
+        <h2 class="st">From Farm to Your Home — Our Process</h2>
+        <span class="gl" style="margin:10px auto 36px"></span>
+      </div>
+      <div class="g3">
+        <div class="pstep">
+          <div class="ps-icon">🌾</div>
+          <div class="ps-num">1</div>
+          <div class="ps-t">Seed Sourcing</div>
+          <div class="ps-d">We partner directly with farmers in Karnataka to source the finest groundnut, safflower, and sunflower seeds. No middlemen. No compromises on quality.</div>
+        </div>
+        <div class="pstep">
+          <div class="ps-icon">🫙</div>
+          <div class="ps-num">2</div>
+          <div class="ps-t">Cold Pressing</div>
+          <div class="ps-d">Seeds are slow-pressed using traditional wooden ghani at below 40°C — preserving all vitamins, antioxidants, and natural flavour that high-heat extraction destroys.</div>
+        </div>
+        <div class="pstep">
+          <div class="ps-icon">📦</div>
+          <div class="ps-num">3</div>
+          <div class="ps-t">Bottle & Deliver</div>
+          <div class="ps-d">Freshly pressed oil is naturally filtered, bottled in food-grade containers, and delivered straight to your kitchen through our Shopify store.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Farmers -->
+  <section class="sec sec-alt">
+    <div class="container">
+      <h2 class="st">Behind Every Drop — A Farmer's Dedication</h2>
+      <span class="gl"></span>
+      <p class="ss">We work closely with farming families who have tended their land for generations.</p>
+      <div class="g2">
+        <div class="farmer-c">
+          <div class="farmer-img">👨‍🌾</div>
+          <div class="farmer-b">
+            <div class="farmer-n">Ramanna Patil</div>
+            <div class="farmer-d">📍 Gokak Taluk, Karnataka · Groundnut Farmer · 22 years</div>
+            <div class="farmer-q">"ಸ್ವಾದ್ ನಮ್ಮ ಕೆಲಸಕ್ಕೆ ಗೌರವ ಕೊಟ್ಟಿದ್ದಾರೆ — Swaad has given dignity to our work. Our oil now reaches homes across India."</div>
+          </div>
+        </div>
+        <div class="farmer-c">
+          <div class="farmer-img">👩‍🌾</div>
+          <div class="farmer-b">
+            <div class="farmer-n">Lakshmi Devi</div>
+            <div class="farmer-d">📍 Dharwad District, Karnataka · Sunflower Farmer · 18 years</div>
+            <div class="farmer-q">"For the first time, we get fair payment for our sunflower seeds. Swaad pays on time, every time. We are proud our seeds go into premium cold-pressed oil."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="sec">
+    <div class="container">
+      <div class="tc">
+        <h2 class="st">Our Values</h2>
+        <span class="gl" style="margin:10px auto 36px"></span>
+      </div>
+      <div class="g4 values-grid">
+        <div class="card tc"><div class="value-icon">🌿</div><h3 style="font-family:'Playfair Display',serif;color:var(--g);margin-bottom:8px">Purity First</h3><p style="font-size:13px;color:var(--mid);line-height:1.7">No refining. No bleaching. No additives. Ever.</p></div>
+        <div class="card tc"><div class="value-icon">🤝</div><h3 style="font-family:'Playfair Display',serif;color:var(--g);margin-bottom:8px">Farmer First</h3><p style="font-size:13px;color:var(--mid);line-height:1.7">Fair pricing. Direct partnerships. No exploitation.</p></div>
+        <div class="card tc"><div class="value-icon">🏡</div><h3 style="font-family:'Playfair Display',serif;color:var(--g);margin-bottom:8px">Family First</h3><p style="font-size:13px;color:var(--mid);line-height:1.7">Every bottle made as if for our own kitchen.</p></div>
+        <div class="card tc"><div class="value-icon">🌍</div><h3 style="font-family:'Playfair Display',serif;color:var(--g);margin-bottom:8px">Earth First</h3><p style="font-size:13px;color:var(--mid);line-height:1.7">Sustainable sourcing and minimal waste packaging.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <div style="background:var(--g);padding:40px 4%;text-align:center;color:#fff">
+    <div class="container">
+      <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin-bottom:20px">Certified & Trusted</h3>
+      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap">
+        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(201,168,76,.3);border-radius:10px;padding:14px 22px;font-size:13px"><strong style="color:var(--gold)">🏅 FSSAI Certified</strong><br><span style="opacity:.7;font-size:12px">Lic. No. [PENDING]</span></div>
+        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(201,168,76,.3);border-radius:10px;padding:14px 22px;font-size:13px"><strong style="color:var(--gold)">🌿 100% Natural</strong><br><span style="opacity:.7;font-size:12px">No Chemicals Used</span></div>
+        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(201,168,76,.3);border-radius:10px;padding:14px 22px;font-size:13px"><strong style="color:var(--gold)">❄️ Cold Pressed</strong><br><span style="opacity:.7;font-size:12px">Below 40°C Process</span></div>
+        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(201,168,76,.3);border-radius:10px;padding:14px 22px;font-size:13px"><strong style="color:var(--gold)">🏠 Made in India</strong><br><span style="opacity:.7;font-size:12px">Gokak, Karnataka</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ctab">
+    <div class="container">
+      <h2>Now That You Know Our Story…</h2>
+      <p>Taste the difference that honesty, tradition, and purity make.</p>
+      <div class="ctabns">
+        <a href="https://shopify.com" target="_blank" class="btn bshop" style="font-size:15px;padding:14px 32px">🛍️ Shop on Shopify</a>
+        <span class="btn bgold" style="font-size:15px;padding:14px 32px;cursor:pointer" onclick="nav('products')">Explore Our Oils</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONTACT PAGE ===== -->
+<div id="page-contact" class="page">
+  <div class="ph container" style="max-width:100%;padding:55px 4% 35px">
+    <div class="bc"><span onclick="nav('home')">Home</span> › Contact</div>
+    <h1>We'd Love to Hear From You.</h1>
+    <p>Orders, queries, bulk supply, or just a hello — we're always happy to connect.</p>
+  </div>
+
+  <section class="sec">
+    <div class="container">
+      <div class="g2" style="align-items:start;gap:50px">
+        <!-- Form -->
+        <div>
+          <h2 class="st">Send Us a Message</h2>
+          <span class="gl"></span>
+          <div class="cform">
+            <div class="g2" style="gap:16px">
+              <div><label>Full Name *</label><input type="text" placeholder="Your full name" id="cf-name"></div>
+              <div><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX" id="cf-phone"></div>
+            </div>
+            <label>Email Address *</label>
+            <input type="email" placeholder="your@email.com" id="cf-email">
+            <label>Subject</label>
+            <select id="cf-subject">
+              <option>General Enquiry</option>
+              <option>Order Support</option>
+              <option>Bulk / Wholesale Order</option>
+              <option>Product Feedback</option>
+              <option>Partnership / Distributor</option>
+            </select>
+            <label>Message *</label>
+            <textarea placeholder="Tell us how we can help you..." id="cf-msg"></textarea>
+            <button class="btn bg" style="width:100%;padding:14px;font-size:14px" onclick="submitForm()">Send Message →</button>
+            <div class="smsg" id="smsg">✅ Thank you! We'll get back to you within 24 hours. You can also WhatsApp us for a faster response.</div>
+          </div>
+        </div>
+        <!-- Details -->
+        <div>
+          <h2 class="st">Get in Touch</h2>
+          <span class="gl"></span>
+          <div class="cdi">
+            <div class="cdi-icon">🏢</div>
+            <div><h4>xyz gokak</h4><p>Gokak, Belagavi District<br>Karnataka — 591307<br>India</p></div>
+          </div>
+          <div class="cdi">
+            <div class="cdi-icon">📞</div>
+            <div><h4>Phone & WhatsApp</h4><p>+91 XXXXX XXXXX</p><a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn bgold" style="margin-top:8px;display:inline-block;font-size:12px;padding:8px 16px">💬 Chat on WhatsApp</a></div>
+          </div>
+          <div class="cdi">
+            <div class="cdi-icon">📧</div>
+            <div><h4>Email</h4><p><a href="mailto:hello@swaadoils.com">hello@swaadoils.com</a><br><a href="mailto:orders@swaadoils.com">orders@swaadoils.com</a></p></div>
+          </div>
+          <div class="cdi">
+            <div class="cdi-icon">🛒</div>
+            <div><h4>Shopify Store</h4><p>Place orders directly online</p><a href="https://shopify.com" target="_blank" class="btn bshop" style="margin-top:8px;display:inline-block;font-size:12px;padding:8px 16px">🛍️ Shop on Shopify</a></div>
+          </div>
+          <div class="cdi">
+            <div class="cdi-icon">🕐</div>
+            <div><h4>Working Hours</h4><p>Monday – Saturday<br>9:00 AM – 6:00 PM IST<br><em>Response within 24 hours</em></p></div>
+          </div>
+          <!-- Map -->
+          <div class="map-ph">
+            <div style="font-size:40px">🗺️</div>
+            <div style="font-weight:700;color:var(--g)">Gokak, Karnataka</div>
+            <div style="font-size:13px;color:var(--mid)">Belagavi District — 591307</div>
+            <a href="https://maps.google.com/?q=Gokak+Karnataka" target="_blank" class="btn bg" style="font-size:12px;padding:8px 18px;margin-top:6px">View on Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bulk Order -->
+  <section class="sec sec-alt">
+    <div class="container">
+      <div class="bulk-box">
+        <h3>📦 Bulk & Wholesale Orders</h3>
+        <p>We supply cold-pressed oils to restaurants, health stores, organic retailers, and corporate gifting.<br>Special pricing available on bulk orders of 5L and above.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:22px">
+          <div style="background:rgba(255,255,255,.15);border-radius:8px;padding:10px 18px;font-size:13px">Min. 10 × 5L cans</div>
+          <div style="background:rgba(255,255,255,.15);border-radius:8px;padding:10px 18px;font-size:13px">Min. 25 × 1L bottles</div>
+          <div style="background:rgba(255,255,255,.15);border-radius:8px;padding:10px 18px;font-size:13px">Custom labelling available</div>
+        </div>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn" style="background:#fff;color:var(--br);font-size:14px;padding:12px 26px">💬 WhatsApp for Bulk</a>
+          <a href="mailto:orders@swaadoils.com" class="btn bow">📧 Email Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Cards -->
+  <section class="sec">
+    <div class="container">
+      <h2 class="st">Stay Connected with Swaad</h2>
+      <span class="gl"></span>
+      <p class="ss">Follow us for farm updates, recipes, health tips, and exclusive offers.</p>
+      <div class="g2">
+        <a href="https://instagram.com" target="_blank" class="soccard">
+          <div class="soc-icon soc-ig">📸</div>
+          <div><div class="soc-t">Instagram</div><div class="soc-s">@swaad_oils · Reels, farm updates, recipes</div></div>
+        </a>
+        <a href="https://facebook.com" target="_blank" class="soccard">
+          <div class="soc-icon soc-fb">👍</div>
+          <div><div class="soc-t">Facebook</div><div class="soc-s">Swaad Cold Pressed Oils · Community & offers</div></div>
+        </a>
+        <a href="https://youtube.com" target="_blank" class="soccard">
+          <div class="soc-icon soc-yt">▶️</div>
+          <div><div class="soc-t">YouTube</div><div class="soc-s">Swaad Oils · Behind the scenes, press process</div></div>
+        </a>
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="soccard">
+          <div class="soc-icon soc-wa">💬</div>
+          <div><div class="soc-t">WhatsApp</div><div class="soc-s">+91 XXXXX XXXXX · Quickest way to order</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ctab">
+    <div class="container">
+      <h2>Ready to Order?</h2>
+      <p>Skip the wait and shop directly on our Shopify store. Secure checkout, fast delivery.</p>
+      <div class="ctabns">
+        <a href="https://shopify.com" target="_blank" class="btn bshop" style="font-size:15px;padding:14px 32px">🛍️ Shop on Shopify</a>
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn bgold" style="font-size:15px;padding:14px 32px">💬 WhatsApp Us</a>
+      </div>
+      <div class="dlrow">
+        <div class="dli">🚚 Free shipping above ₹999</div>
+        <div class="dli">🔒 Secure payments</div>
+        <div class="dli">↩️ 7-day easy returns</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="fg">
+      <div>
+        <div class="fl">
+          <div class="lm">S</div>
+          <div class="lt" style="color:var(--gold)">Swaad<span class="ls" style="color:rgba(255,255,255,.5)">Cold Pressed Oils</span></div>
+        </div>
+        <p class="fb-txt">Pure, cold-pressed oils straight from the farms of Gokak, Karnataka to your kitchen. No chemicals. No compromises. Just honest oil.</p>
+        <div class="fsoc">
+          <a href="https://instagram.com" target="_blank">📸</a>
+          <a href="https://facebook.com" target="_blank">👍</a>
+          <a href="https://youtube.com" target="_blank">▶️</a>
+          <a href="https://wa.me/91XXXXXXXXXX" target="_blank">💬</a>
+        </div>
+        <div class="fssai"><span style="color:var(--gold);font-size:16px">🏅</span><span>FSSAI Lic. No.: [PENDING]</span></div>
+      </div>
+      <div>
+        <div class="fh">Quick Links</div>
+        <ul class="flinks">
+          <li><span onclick="nav('home')">Home</span></li>
+          <li><span onclick="nav('products')">Products</span></li>
+          <li><span onclick="nav('story')">Our Story</span></li>
+          <li><span onclick="nav('contact')">Contact Us</span></li>
+          <li><a href="https://shopify.com" target="_blank">🛍️ Shopify Store</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fh">Our Oils</div>
+        <ul class="flinks">
+          <li><span onclick="nav('products')">Groundnut Seed Oil</span></li>
+          <li><span onclick="nav('products')">Safflower Seed Oil</span></li>
+          <li><span onclick="nav('products')">Sunflower Seed Oil</span></li>
+          <li><span onclick="nav('products')">Virgin Coconut Oil</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fh">Contact</div>
+        <div class="fci"><span>📍</span><span>xyz gokak, Gokak, Belagavi District, Karnataka 591307</span></div>
+        <div class="fci"><span>📞</span><span>+91 XXXXX XXXXX</span></div>
+        <div class="fci"><span>📧</span><span>hello@swaadoils.com</span></div>
+        <div class="fci"><span>🕐</span><span>Mon–Sat · 9AM–6PM</span></div>
+        <a href="https://shopify.com" target="_blank" class="btn bshop" style="margin-top:14px;display:inline-block;font-size:12px;padding:9px 18px">🛍️ Shop on Shopify</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <p>© 2025 Swaad Oils (xyz gokak) · All Rights Reserved · Made with ❤️ in Karnataka</p>
+      <div class="fpol">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="wfab" title="Order on WhatsApp">💬</a>
+
+</div><!-- end wrap -->
+
+<script>
+function nav(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.n[data-p]').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('[data-p="'+page+'"]').forEach(n=>n.classList.add('active'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMenu(){
+  document.getElementById('mm').classList.toggle('open');
+}
+function filterProd(btn,cat){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#prod-grid .pc').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'flex':'none';
+  });
+}
+function submitForm(){
+  var n=document.getElementById('cf-name').value;
+  var e=document.getElementById('cf-email').value;
+  var m=document.getElementById('cf-msg').value;
+  if(!n||!e||!m){alert('Please fill in all required fields.');return;}
+  document.getElementById('smsg').classList.add('show');
+  document.getElementById('cf-name').value='';
+  document.getElementById('cf-email').value='';
+  document.getElementById('cf-phone').value='';
+  document.getElementById('cf-msg').value='';
+}
+// Sticky nav shadow
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.boxShadow=window.scrollY>10?'0 2px 20px rgba(0,0,0,.1)':'none';
+});
+</script>
+</body>
+</html>
